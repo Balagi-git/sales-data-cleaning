@@ -1,0 +1,6 @@
+"OrderID,CustomerName,SaleDate,Amount"
+"101,  Alice ,2024-05-01,500"
+"102,Bob,05/02/2024,450"
+"103,Charlie,2024/05/03,600"
+"104, Alice,2024-05-04,700"
+"105,Eve,2024-05-05,NaN"

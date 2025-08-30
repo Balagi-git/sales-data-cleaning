@@ -1,0 +1,32 @@
+1.Import libraries
+import pandas as pd
+import pyodbc
+2. Create your DataFrame
+data = {
+    "OrderID": [101, 102, 103, 104, 105],
+    "CustomerName": ["Alice", "Bob", "Charlie", "Alice", "Eve"],
+    "SaleDate": ["2024-05-01", "05/02/2024", "2024/05/03", "2024-05-04", "2024-05-05"],
+    "Amount": [500, 450, 600, 700, None]
+}
+df = pd.DataFrame(data)
+
+3.Open SQL Server connection
+conn = pyodbc.connect(
+    "Driver={ODBC Driver 17 for SQL Server};"
+    "Server=localhost,1433;"
+    "Database=ETLDB;"
+    "Trusted_Connection=yes;"
+)
+cursor = conn.cursor()
+
+4.Insert DataFrame into SQL Server
+for index, row in df.iterrows():
+    cursor.execute("""
+        INSERT INTO CleanedSales (OrderID, CustomerName, SaleDate, Amount)
+        VALUES (?, ?, ?, ?)
+    """, row.OrderID, row.CustomerName.strip(), row.SaleDate, row.Amount)
+
+conn.commit()
+conn.close()
+
+
